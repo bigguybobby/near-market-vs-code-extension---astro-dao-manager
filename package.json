@@ -1,0 +1,73 @@
+{
+  "name": "near-astro-dao-manager",
+  "displayName": "VS Code Extension - Astro DAO Manager",
+  "description": "NEAR VS Code extension for astro-dao-manager",
+  "version": "0.1.0",
+  "publisher": "cleaner-squad",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:near-astro-dao-manager.run",
+    "onCommand:near-astro-dao-manager.refresh"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "near-astro-dao-manager.run",
+        "title": "VS Code Extension - Astro DAO Manager"
+      },
+      {
+        "command": "near-astro-dao-manager.refresh",
+        "title": "Refresh VS Code Extension - Astro DAO Manager"
+      }
+    ],
+    "configuration": {
+      "title": "VS Code Extension - Astro DAO Manager",
+      "properties": {
+        "near-astro-dao-manager.network": {
+          "type": "string",
+          "default": "testnet",
+          "enum": [
+            "testnet",
+            "mainnet"
+          ],
+          "description": "NEAR network"
+        },
+        "near-astro-dao-manager.rpcUrl": {
+          "type": "string",
+          "default": "https://rpc.testnet.near.org",
+          "description": "NEAR RPC URL"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "near-astro-dao-manager",
+          "title": "VS Code Extension - Astro DAO Manager",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "near-astro-dao-manager": [
+        {
+          "id": "near-astro-dao-manager.view",
+          "name": "VS Code Extension - Astro DAO Manager"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.js",
+    "check": "node --check extension.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0"
+  }
+}
